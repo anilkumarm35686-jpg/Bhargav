@@ -1,0 +1,33 @@
+
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: 'Bhargav-svc'
+  containerRegistry: 'anilacr.azurecr.io'
+  repository: 'anilacr'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.SourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+
+# BUILD STAGE
+- stage: buildstage
+  displayName: Build and Push Docker Image
+
+  jobs:
+  - job: buildjob
+    displayName: Docker Build and Push
+
+    steps:
+       
+- task: Docker@2
+  inputs:
+    containerRegistry: 'Bhargav-svc'
+    repository: 'Bhargav-svc'
+    command: 'buildAndPush'
+    Dockerfile: '**/Dockerfile'
